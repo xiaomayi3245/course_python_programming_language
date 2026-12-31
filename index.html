@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python 程式設計線上教材｜電機一甲 (115-1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR (Matches ui_layout.jpg: Blue top brand + Red nav + Green bottom footer) -->
+    <aside id="sidebar" class="sidebar" aria-label="課程章節導覽">
+      <!-- Top-Left Brand Box (Blue box in ui_layout.jpg) -->
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="rgba(255,255,255,0.2)"/>
+            <path d="M18 7C13.5 7 13.8 8.9 13.8 8.9V11.3H18.2V12.1H11.5C11.5 12.1 8.5 11.7 8.5 16.5C8.5 21.3 11.1 21.1 11.1 21.1H13V18.8C13 18.8 12.9 16.2 15.5 16.2H20.3C20.3 16.2 22.8 16.2 22.8 13.8V9.7C22.8 9.7 23.2 7 18 7ZM15.5 8.7C16.1 8.7 16.5 9.1 16.5 9.7C16.5 10.3 16.1 10.7 15.5 10.7C14.9 10.7 14.5 10.3 14.5 9.7C14.5 9.1 14.9 8.7 15.5 8.7Z" fill="#FFFFFF"/>
+            <path d="M18.2 29C22.7 29 22.4 27.1 22.4 27.1V24.7H18V23.9H24.7C24.7 23.9 27.7 24.3 27.7 19.5C27.7 14.7 25.1 14.9 25.1 14.9H23.2V17.2C23.2 17.2 23.3 19.8 20.7 19.8H15.9C15.9 19.8 13.4 19.8 13.4 22.2V26.3C13.4 26.3 13 29 18.2 29ZM20.7 27.3C20.1 27.3 19.7 26.9 19.7 26.3C19.7 25.7 20.1 25.3 20.7 25.3C21.3 25.3 21.7 25.7 21.7 26.3C21.7 26.9 21.3 27.3 20.7 27.3Z" fill="#FFEDD5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Python 線上教材</div>
+          <div class="brand-subtitle">電機一甲 · 程式設計</div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="關閉選單" title="關閉選單">✕</button>
+      </div>
+
+      <!-- Middle-Left Navigation List (Red vertical box in ui_layout.jpg) -->
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="單元列表">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <!-- Bottom-Left Footer Box (Green box in ui_layout.jpg) -->
+      <div class="sidebar-footer">
+        <div class="progress-row">
+          <span class="progress-label">學習進度</span>
+          <span id="progressText" class="progress-value">0 / 9 單元</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <div class="footer-meta-row">
+          <span class="course-tag">115-1 東南科大</span>
+          <div class="font-controls" aria-label="字體大小調整">
+            <button id="fontDecBtn" class="mini-btn" title="縮小字體">A-</button>
+            <button id="fontResetBtn" class="mini-btn" title="預設字體">A</button>
+            <button id="fontIncBtn" class="mini-btn" title="放大字體">A+</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE AREA -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar (Red horizontal box in ui_layout.jpg) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="開啟單元選單" title="開啟單元選單">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span id="topbarBadge" class="topbar-badge">總覽</span>
+            <h1 id="topbarTitle" class="topbar-title">Python 程式設計實務指南</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" placeholder="搜尋關鍵字 (如 encoding, csv, try)..." autocomplete="off" />
+            <div id="searchResults" class="search-results" hidden></div>
+          </div>
+          <div class="topbar-nav-btns">
+            <button id="prevUnitBtn" class="nav-pill-btn" title="上一單元">← 上一單元</button>
+            <button id="nextUnitBtn" class="nav-pill-btn primary" title="下一單元">下一單元 →</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Full-Bleed Content Area (Large white region in ui_layout.jpg) -->
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
